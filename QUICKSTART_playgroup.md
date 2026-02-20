@@ -70,6 +70,12 @@ python sample.py --out_dir="out-shakespeare" # maybe add the --start="" param to
 ```
 
 
+## Reference materials
+
+* `assets/NanoGPT_ORIGINAL_TRANSCRIPT_1771590101756.srt` - original transcript (SRT subtitles)
+* `assets/NanoGPT_TRANSCRIPT_1771590083928.txt` - transcript (plain text)
+* `nanoGPT_deep_dive.md` - deep dive notes on nanoGPT
+
 ## Additional data
 
 * https://raw.githubusercontent.com/tansaku/comedy_playgroup/refs/heads/main/data/expunations_annotated_full.json
