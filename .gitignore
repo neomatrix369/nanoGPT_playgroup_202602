@@ -12,3 +12,5 @@ env/
 venv/
 wandb
 *.swp
+.envrc
+.env

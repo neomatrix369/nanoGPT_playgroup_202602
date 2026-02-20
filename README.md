@@ -1,8 +1,6 @@
-
 # nanoGPT
 
-![nanoGPT](assets/nanogpt.jpg)
-
+nanoGPT
 
 ---
 
@@ -12,7 +10,7 @@
 
 The simplest, fastest repository for training/finetuning medium-sized GPTs. It is a rewrite of [minGPT](https://github.com/karpathy/minGPT) that prioritizes teeth over education. Still under active development, but currently the file `train.py` reproduces GPT-2 (124M) on OpenWebText, running on a single 8XA100 40GB node in about 4 days of training. The code itself is plain and readable: `train.py` is a ~300-line boilerplate training loop and `model.py` a ~300-line GPT model definition, which can optionally load the GPT-2 weights from OpenAI. That's it.
 
-![repro124m](assets/gpt2_124M_loss.png)
+repro124m
 
 Because the code is so simple, it is very easy to hack to your needs, train new models from scratch, or finetune pretrained checkpoints (e.g. biggest one currently available as a starting point would be the GPT-2 1.3B model from OpenAI).
 
@@ -26,11 +24,11 @@ Dependencies:
 
 - [pytorch](https://pytorch.org) <3
 - [numpy](https://numpy.org/install/) <3
--  `transformers` for huggingface transformers <3 (to load GPT-2 checkpoints)
--  `datasets` for huggingface datasets <3 (if you want to download + preprocess OpenWebText)
--  `tiktoken` for OpenAI's fast BPE code <3
--  `wandb` for optional logging <3
--  `tqdm` for progress bars <3
+- `transformers` for huggingface transformers <3 (to load GPT-2 checkpoints)
+- `datasets` for huggingface datasets <3 (if you want to download + preprocess OpenWebText)
+- `tiktoken` for OpenAI's fast BPE code <3
+- `wandb` for optional logging <3
+- `tqdm` for progress bars <3
 
 ## quick start
 
@@ -90,6 +88,7 @@ Here, since we are running on CPU instead of GPU we must set both `--device=cpu`
 ```sh
 python sample.py --out_dir=out-shakespeare-char --device=cpu
 ```
+
 Generates samples like this:
 
 ```
@@ -129,7 +128,7 @@ torchrun --nproc_per_node=8 --nnodes=2 --node_rank=0 --master_addr=123.456.123.4
 torchrun --nproc_per_node=8 --nnodes=2 --node_rank=1 --master_addr=123.456.123.456 --master_port=1234 train.py
 ```
 
-It is a good idea to benchmark your interconnect (e.g. iperf3). In particular, if you don't have Infiniband then also prepend `NCCL_IB_DISABLE=1` to the above launches. Your multinode training will work, but most likely _crawl_. By default checkpoints are periodically written to the `--out_dir`. We can sample from the model by simply `python sample.py`.
+It is a good idea to benchmark your interconnect (e.g. iperf3). In particular, if you don't have Infiniband then also prepend `NCCL_IB_DISABLE=1` to the above launches. Your multinode training will work, but most likely *crawl*. By default checkpoints are periodically written to the `--out_dir`. We can sample from the model by simply `python sample.py`.
 
 Finally, to train on a single GPU simply run the `python train.py` script. Have a look at all of its args, the script tries to be very readable, hackable and transparent. You'll most likely want to tune a number of those variables depending on your needs.
 
@@ -146,12 +145,14 @@ $ python train.py config/eval_gpt2_xl.py
 
 and observe the following losses on train and val:
 
-| model | params | train loss | val loss |
-| ------| ------ | ---------- | -------- |
-| gpt2 | 124M         | 3.11  | 3.12     |
-| gpt2-medium | 350M  | 2.85  | 2.84     |
-| gpt2-large | 774M   | 2.66  | 2.67     |
-| gpt2-xl | 1558M     | 2.56  | 2.54     |
+
+| model       | params | train loss | val loss |
+| ----------- | ------ | ---------- | -------- |
+| gpt2        | 124M   | 3.11       | 3.12     |
+| gpt2-medium | 350M   | 2.85       | 2.84     |
+| gpt2-large  | 774M   | 2.66       | 2.67     |
+| gpt2-xl     | 1558M  | 2.56       | 2.54     |
+
 
 However, we have to note that GPT-2 was trained on (closed, never released) WebText, while OpenWebText is just a best-effort open reproduction of this dataset. This means there is a dataset domain gap. Indeed, taking the GPT-2 (124M) checkpoint and finetuning on OWT directly for a while reaches loss down to ~2.85. This then becomes the more appropriate baseline w.r.t. reproduction.
 
@@ -200,7 +201,7 @@ python sample.py \
     --num_samples=5 --max_new_tokens=100
 ```
 
-If you'd like to sample from a model you trained, use the `--out_dir` to point the code appropriately. You can also prompt the model with some text from a file, e.g. ```python sample.py --start=FILE:prompt.txt```.
+If you'd like to sample from a model you trained, use the `--out_dir` to point the code appropriately. You can also prompt the model with some text from a file, e.g. `python sample.py --start=FILE:prompt.txt`.
 
 ## efficiency notes
 
@@ -227,7 +228,7 @@ For some context on this repository, GPT, and language modeling it might be help
 
 For more questions/discussions feel free to stop by **#nanoGPT** on Discord:
 
-[![](https://dcbadge.vercel.app/api/server/3zy8kqD9Cp?compact=true&style=flat)](https://discord.gg/3zy8kqD9Cp)
+
 
 ## acknowledgements
 
